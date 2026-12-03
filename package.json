@@ -9,6 +9,7 @@
     "sync:web-fichas": "bun scripts/sync-web-fichas.ts",
     "sync:kits": "bun scripts/sync-kits.ts",
     "sync:network": "node scripts/sync-network-excels.mjs",
+    "sync:cases": "bun scripts/sync-client-cases.ts",
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
