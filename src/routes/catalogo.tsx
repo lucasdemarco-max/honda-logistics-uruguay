@@ -111,7 +111,7 @@ function Catalogo() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader image="/images/promos/modulo-01.webp" imageAlt="Imagen 01 · Catálogo de repuestos por modelo"
         eyebrow="Catálogo Honda Logistics"
         title="Encontrá los repuestos para tu Honda"
         description="Primero elegí el modelo. Después seleccioná una categoría para encontrar los repuestos asociados. Confirmá siempre la aplicación definitiva con el chasis."
