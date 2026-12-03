@@ -27,13 +27,13 @@ export const Route = createFileRoute("/")({
 });
 
 const SERVICES = [
-  { icon: PackageSearch, title: "Catálogo de repuestos por Modelo", text: "Encontrá repuestos Honda seleccionando primero tu modelo.", to: "/catalogo", cta: "Ver catálogo" },
-  { icon: PackageOpen, title: "KITS", text: "Kits de servicio y auxiliares, organizados por modelo.", to: "/kits", cta: "Ver kits" },
-  { icon: Archive, title: "Repuestos Oportunos", text: "Piezas con bonificaciones especiales y stock limitado.", to: "/repuestos-oportunos", cta: "Ver oportunidades" },
-  { icon: Wrench, title: "Accesorios", text: "Accesorios seleccionados para tu Honda.", to: "/accesorios", cta: "Ver accesorios" },
-  { icon: ClipboardList, title: "Seguimiento de Casos", text: "Consultá el estado de cada repuesto con tu número de caso de cinco dígitos.", to: "/seguimiento", cta: "Consultar caso" },
-  { icon: Award, title: "Marcas Asociadas", text: "Productos complementarios y sus marcas.", to: "/marcas", cta: "Explorar marcas" },
-  { icon: Building2, title: "Complementos Especiales para Empresas", text: "Soluciones para empresas. Próximamente incorporaremos novedades.", to: "/complementos-empresas", cta: "Conocer el apartado" },
+  { icon: PackageSearch, title: "Catálogo de repuestos por Modelo", text: "Encontrá repuestos Honda seleccionando primero tu modelo.", to: "/catalogo", cta: "Ver catálogo", image: "/images/promos/modulo-01.webp", alt: "Imagen 01 · Catálogo de Repuestos" },
+  { icon: PackageOpen, title: "KITS", text: "Kits de servicio y auxiliares, organizados por modelo.", to: "/kits", cta: "Ver kits", image: "/images/promos/modulo-02.webp", alt: "Imagen 02 · KITS de Repuestos" },
+  { icon: Archive, title: "Repuestos Oportunos", text: "Piezas con bonificaciones especiales y stock limitado.", to: "/repuestos-oportunos", cta: "Ver oportunidades", image: "/images/promos/modulo-03.webp", alt: "Imagen 03 · Repuestos Oportunos" },
+  { icon: Wrench, title: "Accesorios", text: "Accesorios seleccionados para tu Honda.", to: "/accesorios", cta: "Ver accesorios", image: null, alt: "" },
+  { icon: ClipboardList, title: "Seguimiento de Casos", text: "Consultá el estado de cada repuesto con tu número de caso de cinco dígitos.", to: "/seguimiento", cta: "Consultar caso", image: "/images/promos/modulo-04.webp", alt: "Imagen 04 · Seguimiento de Casos" },
+  { icon: Award, title: "Marcas Asociadas", text: "Productos complementarios y sus marcas.", to: "/marcas", cta: "Explorar marcas", image: null, alt: "" },
+  { icon: Building2, title: "Complementos Especiales para Empresas", text: "Soluciones para empresas. Próximamente incorporaremos novedades.", to: "/complementos-empresas", cta: "Conocer el apartado", image: "/images/promos/modulo-05.webp", alt: "Imagen 05 · Complementos Especiales para Empresas" },
 ] as const;
 
 const SLIDES = [
@@ -53,7 +53,7 @@ function Index() {
 
   return (
     <>
-      <section className="bg-ink text-white">
+      <section className="relative bg-ink bg-cover bg-center text-white" style={{ backgroundImage: `linear-gradient(105deg, rgba(9,20,32,0.96), rgba(9,20,32,0.79)), url("${heroImg}")` }}>
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <p className="eyebrow text-primary">Repuestos · Honda Automóviles · Uruguay</p>
           <div aria-roledescription="carrusel" aria-label="Conocé nuestros módulos" className="mt-5 overflow-hidden rounded-xl border border-white/15 bg-black/30">
@@ -72,8 +72,8 @@ function Index() {
                 <p className="mt-5 max-w-md text-lg text-white">{slide.subtitle}</p>
                 <Button asChild size="lg" className="mt-7"><Link to={slide.to}>{slide.cta} <ArrowRight /></Link></Button>
               </div>
-              <div className="flex h-[250px] items-center justify-center bg-white p-4 md:h-[380px]">
-                <img src={slide.image} alt={slide.alt} className="max-h-full w-full object-contain" loading={active ? "lazy" : "eager"} />
+              <div className="flex h-[250px] items-center justify-center bg-white p-1 md:h-[380px]">
+                <img src={slide.image} alt={slide.alt} className="h-full w-full object-contain" loading={active ? "lazy" : "eager"} />
               </div>
             </div>
             <div className="flex items-center justify-between border-t border-white/20 px-4 py-3">
@@ -96,7 +96,11 @@ function Index() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((item) => (
             <Link key={item.to} to={item.to} className="group flex flex-col rounded-lg border bg-card p-6 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-lift">
-              <item.icon className="h-8 w-8 text-primary" aria-hidden />
+              {item.image ? (
+                <img src={item.image} alt={item.alt} className="mb-4 aspect-[1408/768] w-full rounded-md object-cover" loading="lazy" width={704} height={384} />
+              ) : (
+                <item.icon className="h-8 w-8 text-primary" aria-hidden />
+              )}
               <h3 className="mt-4 text-xl font-semibold uppercase">{item.title}</h3>
               <p className="mt-2 flex-1 text-sm text-muted-foreground">{item.text}</p>
               <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">{item.cta} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
