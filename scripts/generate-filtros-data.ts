@@ -2,8 +2,11 @@ import xlsx from "xlsx";
 import fs from "fs";
 import path from "path";
 
-const excelPath = "C:/Users/ldemarco.HONDA/.gemini/antigravity/scratch/Bases de Excel/Filtros.xlsx";
-const outputPath = "C:/Users/ldemarco.HONDA/.gemini/antigravity/scratch/honda-logistics-uruguay/src/data/filtros.json";
+const sourceName = fs.existsSync(path.resolve("catalog-sources/Filtros.xlsx"))
+  ? "catalog-sources/Filtros.xlsx" : "catalog-sources/Filtros.xls";
+const excelPath = process.argv[2] || process.env.HONDA_FILTROS_EXCEL || path.resolve(sourceName);
+const outputPath = path.resolve("src/data/filtros.json");
+if (!fs.existsSync(excelPath)) throw new Error(`No existe ${excelPath}. Copiá Filtros.xls(x) desde la carpeta de red a catalog-sources/.`);
 
 const MODEL_NAMES: Record<string, { name: string; slug: string }> = {
   "WR-V": { name: "WR-V", slug: "wr-v" },
