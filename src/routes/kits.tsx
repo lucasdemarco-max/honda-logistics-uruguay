@@ -18,7 +18,7 @@ function Kits() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader image="/images/promos/modulo-02.webp" imageAlt="Imagen 02 · KITS de Repuestos"
         eyebrow="Catálogo Honda Logistics"
         title="KITS"
         description="Elegí tu modelo para consultar los kits de servicio y auxiliares, sus años de utilización y sus componentes."
