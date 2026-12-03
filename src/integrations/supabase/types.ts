@@ -772,6 +772,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      public_opportunity_facets: { Args: Record<PropertyKey, never>; Returns: Json }
+      public_opportunity_products: {
+        Args: { _platform: string; _module: string; _offset?: number; _limit?: number }
+        Returns: Json
+      }
+      start_opportunity_import: { Args: { _source_name: string }; Returns: string }
+      add_opportunity_import_rows: { Args: { _batch: string; _rows: Json }; Returns: number }
+      finish_opportunity_import: { Args: { _batch: string }; Returns: number }
       approve_ownership_transfer: {
         Args: { _note?: string; _transfer_id: string }
         Returns: undefined
