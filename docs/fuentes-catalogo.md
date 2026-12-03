@@ -20,7 +20,11 @@ Directorio compartido de los Excel originales: `\\Hon3-ts-access\LOGISTICS\SCIHO
 
 | Apartado | Archivo en el servidor | Resultado importado |
 | --- | --- | --- |
-| Kits de servicio | `WEB - Fichas - Kits de Servicio.xls` | 4.364 líneas |
+| Kits de servicio | `WEB - Fichas - Kits de Servicio.xlsx` | 3.832 líneas |
 | Kits auxiliares | `WEB - Fichas - Kits Auxiliar.xls` | 2 líneas |
 
-El consolidado `src/data/kits.json` fue reconstruido desde los dos archivos adjuntos del 03/12/2026: 15 modelos y 750 grupos de kits por `Plataforma`, `Nomenclatura de Kit`, `Años de Utilizacion` y tipo. Los archivos adjuntos tenían sufijo `(1)` por descarga, pero el nombre del archivo en la carpeta de red se mantiene sin sufijo. Las 4.366 líneas y valores finales se conservaron, con nomenclaturas simplificadas respecto a la versión anterior. La ruta de red solo es accesible desde equipos autorizados; no es una URL web.
+El consolidado `src/data/kits.json` fue reconstruido desde los dos archivos adjuntos del 03/12/2026: 15 modelos y 750 grupos de kits por `Plataforma`, `Nomenclatura de Kit`, `Años de Utilizacion` y tipo. Los archivos adjuntos tenían sufijo `(1)` por descarga, pero el nombre del archivo en la carpeta de red se mantiene sin sufijo. Las 3.834 líneas y valores finales se conservaron, con nomenclaturas simplificadas respecto a la versión anterior. La ruta de red solo es accesible desde equipos autorizados; no es una URL web.
+
+### Revisión del 03/12/2026 — archivo XLSX de Servicio más reciente
+
+La planilla recién adjuntada `WEB - Fichas - Kits de Servicio.xlsx` contiene 3.832 líneas, y se conserva la última planilla de Kits Auxiliar (.xls) con 2 líneas. Los dos archivos suman 750 nomenclaturas y 3.834 líneas; 13 líneas de Servicio no especifican precio final. SHA-256 del XLSX de Servicio: `8376859c0e0aefd215b91b4257efc14f1b7ab94a1d360ef85a4c5462c87d14c9`. Para futuras actualizaciones, buscar la versión más reciente en la carpeta HON3 indicada.
