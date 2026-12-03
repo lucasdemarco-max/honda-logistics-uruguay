@@ -7,6 +7,8 @@
     "dev": "vite dev",
     "sync:filtros": "bun scripts/generate-filtros-data.ts",
     "sync:web-fichas": "bun scripts/sync-web-fichas.ts",
+    "sync:kits": "bun scripts/sync-kits.ts",
+    "sync:network": "node scripts/sync-network-excels.mjs",
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
