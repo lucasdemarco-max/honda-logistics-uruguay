@@ -8,7 +8,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-4 lg:px-8">
         <div className="md:col-span-2">
           <Logo inverted />
-          <div className="mt-5 max-w-md space-y-3 text-sm text-ink-muted">
+          <div className="mt-5 max-w-md space-y-3 text-sm text-white">
             <p>Lunes a Viernes de 8:15 a 17:00 hs.</p>
             <address className="not-italic">
               Av. Giannattasio esq. Melchora Cuenca, Ciudad de la Costa, Canelones, Uruguay
@@ -30,17 +30,18 @@ export function SiteFooter() {
               </li>
             </ul>
           </div>
-          <p className="mt-4 text-xs text-ink-muted">
+          <p className="mt-4 text-xs text-white">
             Honda Logistics es una empresa independiente. Las marcas mencionadas pertenecen a sus respectivos titulares.
           </p>
         </div>
         <div>
-          <h2 className="eyebrow mb-3 text-ink-muted">Tienda</h2>
+          <h2 className="eyebrow mb-3 text-white">Tienda</h2>
           <ul className="space-y-2 text-sm">
             <li><Link to="/" className="hover:text-primary">Inicio</Link></li>
             <li><Link to="/catalogo" className="hover:text-primary">Catálogo por Modelo</Link></li>
             <li><Link to="/kits" className="hover:text-primary">KITS</Link></li>
             <li><Link to="/repuestos-oportunos" className="hover:text-primary">Repuestos Oportunos</Link></li>
+            <li><Link to="/complementos-empresas" className="hover:text-primary">Complementos Especiales para Empresas</Link></li>
             <li><Link to="/accesorios" className="hover:text-primary">Accesorios</Link></li>
             <li><Link to="/marcas" className="hover:text-primary">Marcas Asociadas</Link></li>
             <li><Link to="/carrito" className="hover:text-primary">Carrito</Link></li>
@@ -48,7 +49,7 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <h2 className="eyebrow mb-3 text-ink-muted">Servicios</h2>
+          <h2 className="eyebrow mb-3 text-white">Servicios</h2>
           <ul className="space-y-2 text-sm">
             <li><Link to="/seguimiento" className="hover:text-primary">Seguimiento de casos</Link></li>
             <li><Link to="/complementos-empresas" className="hover:text-primary">Complementos Especiales para Empresas</Link></li>
@@ -57,7 +58,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-ink-border">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-xs text-ink-muted sm:flex-row sm:justify-between sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-xs text-white sm:flex-row sm:justify-between sm:px-6 lg:px-8">
           <span>© {new Date().getFullYear()} Honda Logistics · Uruguay</span>
           <span>Precios en pesos uruguayos (UYU)</span>
         </div>
