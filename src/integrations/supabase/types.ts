@@ -772,6 +772,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      lookup_case_status_public: { Args: { _case_min: string }; Returns: Json | null }
       public_opportunity_facets: { Args: Record<PropertyKey, never>; Returns: Json }
       public_opportunity_products: {
         Args: { _platform: string; _module: string; _offset?: number; _limit?: number }
