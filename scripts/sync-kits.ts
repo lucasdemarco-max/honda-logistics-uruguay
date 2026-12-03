@@ -1,4 +1,5 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { basename } from "node:path";
 import * as XLSX from "xlsx";
 
@@ -34,20 +35,34 @@ const columns = {
   finalPrice: "Precio Final",
 } as const;
 
-const files = process.argv.slice(2);
-if (files.length !== 2) throw new Error("Indicá las planillas de Kits de Servicio y Kits Auxiliar.");
+const defaultFiles = [
+  "catalog-sources/WEB - Fichas - Kits de Servicio.xls",
+  "catalog-sources/WEB - Fichas - Kits Auxiliar.xls",
+];
+const files = process.argv.slice(2).length ? process.argv.slice(2) : defaultFiles;
+if (files.length !== 2) {
+  throw new Error("Indicá las dos planillas: Kits de Servicio y Kits Auxiliar.");
+}
+for (const file of files) {
+  if (!existsSync(file)) {
+    throw new Error(`No existe ${file}. Conservá los archivos originales en catalog-sources/ o indicá sus rutas al ejecutar el script.`);
+  }
+}
 const platforms = new Map<string, Map<string, Kit>>();
 const components: Component[] = [];
 const componentIndexes = new Map<string, number>();
 const kinds = new Set<Kit["kind"]>();
 let rows = 0;
+const importedSources: Array<{ name: string; sourcePath: string; rows: number; sha256: string }> = [];
 
 for (const file of files) {
   const filename = basename(file);
+  const sourceBytes = readFileSync(file);
+  let sourceRows = 0;
   const kind = /kits de servicio/i.test(filename) ? "Servicio" : /kits auxiliar/i.test(filename) ? "Auxiliar" : null;
   if (!kind || kinds.has(kind)) throw new Error(`Origen de kits inválido: ${filename}`);
   kinds.add(kind);
-  const workbook = XLSX.read(readFileSync(file), { type: "buffer" });
+  const workbook = XLSX.read(sourceBytes, { type: "buffer" });
   const sheet = workbook.Sheets[workbook.SheetNames[0]];
   const [header, ...data] = XLSX.utils.sheet_to_json<unknown[]>(sheet, { header: 1, defval: null });
   for (const column of Object.values(columns)) {
@@ -83,14 +98,35 @@ for (const file of files) {
     if (!kits.has(kitKey)) kits.set(kitKey, { name, years, kind, components: [] });
     kits.get(kitKey)!.components.push(componentIndex);
     rows++;
+    sourceRows++;
   }
+  importedSources.push({
+    name: filename,
+    sourcePath: file,
+    rows: sourceRows,
+    sha256: createHash("sha256").update(sourceBytes).digest("hex"),
+  });
 }
 
 const models = [...platforms.entries()].sort(([a], [b]) => a.localeCompare(b, "es"));
 const kits = models.reduce((total, [, groups]) => total + groups.size, 0);
-const modelJson = models.map(([name, groups]) =>
-  `    { "name": ${JSON.stringify(name)}, "kits": [\n${[...groups.values()].map(kit => "      " + JSON.stringify(kit)).join(",\n")}\n    ] }`
-).join(",\n");
-const componentJson = components.map((component) => "    " + JSON.stringify(component)).join(",\n");
-writeFileSync(new URL("../src/data/kits.json", import.meta.url), `{\n  "models": [\n${modelJson}\n  ],\n  "components": [\n${componentJson}\n  ]\n}\n`);
-console.log(`${models.length} plataformas, ${kits} kits y ${rows} filas de componentes importadas.`);
+const payload = {
+  models: models.map(([name, groups]) => ({
+    name,
+    kits: [...groups.values()],
+  })),
+  components,
+  sourceManifest: {
+    updatedOn: new Date().toISOString().slice(0, 10),
+    modelColumn: "Plataforma",
+    kitColumn: "Nomenclatura de Kit",
+    componentColumns: ["Codigo de Pieza", "Descripcion", "Qty x Kit", "Precio Final"],
+    files: importedSources,
+    note: "Plataforma y Nomenclatura de Kit preservadas del Excel de origen; se excluyen filas completamente vacías.",
+  },
+};
+writeFileSync(
+  new URL("../src/data/kits.json", import.meta.url),
+  JSON.stringify(payload, null, 2) + "\\n",
+);
+console.log(`${models.length} modelos, ${kits} kits, ${rows} líneas de componentes, desde ${files.join(" y ")}.`);
