@@ -22,7 +22,7 @@ export const Route = createFileRoute("/complementos-empresas")({
 function Page() {
   return (
     <>
-      <PageHeader eyebrow="Empresas" title="Complementos Especiales para Empresas" description="Una sección pensada para empresas y flotas con vehículos Honda." />
+      <PageHeader image="/images/promos/modulo-05.webp" imageAlt="Imagen 05 · Complementos Especiales para Empresas" eyebrow="Empresas" title="Complementos Especiales para Empresas" description="Una sección pensada para empresas y flotas con vehículos Honda." />
       <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
         <EmptyState
           icon={Building2}
