@@ -62,12 +62,12 @@ function Checkout() {
       `Observaciones: ${notes.trim() || "Sin observaciones"}`,
       "Solicito confirmar stock, precios y condiciones de entrega antes de realizar el pago.",
     ];
-    window.open(`${BUSINESS.whatsapp.url}?text=${encodeURIComponent(lines.join("\\n"))}`, "_blank", "noopener,noreferrer");
+    window.open(`${BUSINESS.whatsapp.url}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener,noreferrer");
   };
 
   return (
     <>
-      <PageHeader eyebrow="Compra" title="Finalizar solicitud" description="Este paso registra tu solicitud de pedido. No se realiza ningún cobro online." />
+      <PageHeader eyebrow="Compra" title="Finalizar solicitud" description="Prepará tu consulta. Al enviar, se abrirá WhatsApp para confirmar el mensaje con Honda Logistics; no se realiza ningún cobro online." />
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1fr_380px] lg:px-8">
         <form onSubmit={submit} className="space-y-8">
           <section className="rounded-lg border bg-card p-6 shadow-card">
