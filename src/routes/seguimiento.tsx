@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 
 interface PublicLine {
+  part_number?: string | null;
   sku: string;
   description: string;
   quantity: string;
@@ -108,8 +109,12 @@ function Seguimiento() {
                 {(record.items ?? []).map((line, idx) => (
                   <article key={`${line.sku}-${idx}`} className="rounded-xl border bg-card p-5 shadow-card">
                     <div className="flex flex-wrap justify-between gap-3">
-                      <div><span className="text-xs font-bold uppercase text-primary">Código SKU</span>
-                        <p className="font-mono font-semibold">{show(line.sku)}</p></div>
+                      <div className="min-w-0">
+                        <span className="text-xs font-bold uppercase text-primary">Nro. de Pieza</span>
+                        <p className="break-all font-mono font-semibold">{show(line.part_number)}</p>
+                        <span className="mt-2 block text-xs font-semibold uppercase text-muted-foreground">Código SKU</span>
+                        <p className="break-all font-mono text-sm">{show(line.sku)}</p>
+                      </div>
                       <span className="rounded-lg bg-muted px-3 py-1 text-sm font-semibold">Cantidad: {show(line.quantity)}</span>
                     </div>
                     <h3 className="mt-3 font-semibold">{show(line.description)}</h3>
