@@ -127,6 +127,6 @@ const payload = {
 };
 writeFileSync(
   new URL("../src/data/kits.json", import.meta.url),
-  JSON.stringify(payload, null, 2) + "\\n",
+  JSON.stringify(payload, null, 2) + "\n",
 );
 console.log(`${models.length} modelos, ${kits} kits, ${rows} líneas de componentes, desde ${files.join(" y ")}.`);
