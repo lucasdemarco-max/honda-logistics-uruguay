@@ -1,3 +1,24 @@
+## KITS — FUENTES ACTUALIZADAS EL 03/12/2026
+
+La carpeta de origen para futuras actualizaciones es:
+
+```text
+\\Hon3-ts-access\LOGISTICS\SCIHO\SCIHO\WEB
+```
+
+Archivos de referencia en esa carpeta (nombres sin el sufijo de descarga `(1)`):
+
+| Archivo de origen | Filas de piezas | SHA-256 de la versión recibida |
+| --- | ---: | --- |
+| `WEB - Fichas - Kits de Servicio.xls` | 4.364 | `6bf6a0d1853c2644f25c4467574e41dc18f4e876103e7a46bed1f66ec70477f4` |
+| `WEB - Fichas - Kits Auxiliar.xls` | 2 | `4043cce40c541924b3a4611b82d530f5a60c37fd3d39f6e6644ed5cc17f60af0` |
+
+Estado de los datos actualizados: **15 plataformas, 750 grupos de Nomenclatura de Kit, 4.366 líneas y 141 combinaciones únicas de componentes**.
+
+La nueva planilla de Servicio simplifica los nombres de los kits a `Servicio - NN.NNN KM`: si distintas variantes tienen igual Plataforma/Años/Nomenclatura, el catálogo une sus líneas. Frente a la edición anterior se pasa de 890 a 750 grupos, sin eliminar líneas de piezas. Esta unificación puede mezclar componentes de versiones distintas (principalmente City, Fit, HR-V y WR-V). Revisar compatibilidad y, si corresponde, añadir una columna de variante a los archivos de origen para mostrar grupos independientes. No corregir la clasificación de la planilla sin respaldo técnico.
+
+El proyecto **no** escribió estos Excel en la ruta de red desde ChatGPT; los leyó de archivos adjuntos y guardó su ubicación para futuros trabajos. Para actualizar desde una computadora de Honda conectada a HON3, ejecutar `Actualizar_Excel_Honda_Logistics.cmd` o `npm run sync:network`. La carpeta SMB puede no estar disponible desde otros equipos y **no** es una URL web.
+
 ## Origen oficial en red Honda (03/12/2026)
 
 La ruta de origen para futuras actualizaciones es:
