@@ -6,12 +6,13 @@ export const CASE_NETWORK_FOLDER = String.raw`\\Hon3-ts-access\LOGISTICS\SCIHO\S
 // Never place the raw file in /public or commit customer/chassis data to GitHub.
 export const REQUIRED_CASE_COLUMNS = [
   "Nro de CPED", "Caso Min", "Cliente", "Chasis", "Tipo de Vehiculo",
-  "Responsable Solicitante", "Area Solicitante", "SKU", "Descripcion",
+  "Responsable Solicitante", "Area Solicitante", "Nro de Parte", "SKU", "Descripcion",
   "Qty Solicitada", "Status del Documento", "Estado 01", "Estado 02",
   "Factura Asociada",
 ] as const;
 
 export interface CasePartLine {
+  part_number: string;
   sku: string;
   description: string;
   quantity: string;
@@ -87,6 +88,7 @@ export function parseCaseWorkbook(buffer: ArrayBuffer, sourceFile: string): Case
     }
 
     record.lines.push({
+      part_number: get(row, "Nro de Parte"),
       sku: get(row, "SKU"),
       description: get(row, "Descripcion"),
       quantity: get(row, "Qty Solicitada"),
