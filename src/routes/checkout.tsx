@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CheckCircle2, CreditCard, Landmark, LogIn, ShoppingCart } from "lucide-react";
-import { toast } from "sonner";
+import { CreditCard, Landmark, ShoppingCart, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -11,10 +10,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { PageHeader } from "@/components/site/PageHeader";
 import { EmptyState } from "@/components/site/EmptyState";
 import { useCart } from "@/lib/cart";
-import { useAuth } from "@/lib/auth";
 import { formatUYU, URUGUAY_DEPARTMENTS } from "@/lib/format";
 import { BUSINESS } from "@/lib/business";
-import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -32,35 +29,13 @@ export const Route = createFileRoute("/checkout")({
 });
 
 function Checkout() {
-  const { items, totals, clear, hydrated } = useCart();
-  const { user, ready } = useAuth();
+  const { items, totals, hydrated } = useCart();
   const [delivery, setDelivery] = useState<"envio_uruguay" | "retiro_coordinar">("envio_uruguay");
   const [department, setDepartment] = useState("");
   const [city, setCity] = useState("");
   const [address, setAddress] = useState("");
   const [phone, setPhone] = useState("");
   const [notes, setNotes] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-  const [done, setDone] = useState<string | null>(null);
-
-  if (done)
-    return (
-      <>
-        <PageHeader eyebrow="Compra" title="Solicitud enviada" />
-        <div className="mx-auto max-w-2xl px-4 py-12 text-center">
-          <CheckCircle2 className="mx-auto h-14 w-14 text-success" aria-hidden />
-          <h2 className="mt-4 text-3xl font-bold uppercase">Recibimos tu solicitud {done}</h2>
-          <p className="mt-3 text-muted-foreground">
-            Honda Logistics va a revisar disponibilidad y precios finales y se va a comunicar con vos para confirmar el pedido, el envío y
-            los datos para la transferencia. Todavía no se realizó ningún cobro.
-          </p>
-          <div className="mt-6 flex justify-center gap-3">
-            <Button asChild><Link to="/cuenta">Ver mis pedidos</Link></Button>
-            <Button asChild variant="outline"><Link to="/catalogo">Seguir comprando</Link></Button>
-          </div>
-        </div>
-      </>
-    );
 
   if (hydrated && items.length === 0)
     return (
@@ -72,36 +47,22 @@ function Checkout() {
       </>
     );
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!user) return;
     if (delivery === "envio_uruguay" && (!department || !city.trim() || !address.trim())) {
-      toast.error("Completá departamento, ciudad y dirección para el envío.");
       return;
     }
-    setSubmitting(true);
-    const { data, error } = await supabase
-      .from("order_requests")
-      .insert({
-        user_id: user.id,
-        items: items.map((i) => ({ product_id: i.productId, sku: i.sku, name: i.name, quantity: i.quantity, unit_price_uyu: i.priceUYU })),
-        total_uyu: totals.total,
-        delivery_method: delivery,
-        department: delivery === "envio_uruguay" ? department : null,
-        city: delivery === "envio_uruguay" ? city.trim() : null,
-        address: delivery === "envio_uruguay" ? address.trim() : null,
-        contact_phone: phone.trim() || null,
-        notes: notes.trim() || null,
-      })
-      .select("order_number")
-      .single();
-    setSubmitting(false);
-    if (error || !data) {
-      toast.error("No pudimos enviar la solicitud. Probá de nuevo.");
-      return;
-    }
-    clear();
-    setDone(data.order_number);
+    const lines = [
+      "Hola Honda Logistics, quisiera consultar disponibilidad de este pedido:",
+      ...items.map((item) => `${item.quantity} x ${item.name} (SKU ${item.sku}) - ${formatUYU(item.priceUYU)} por unidad`),
+      `Total estimado: ${formatUYU(totals.total)}`,
+      `Entrega: ${delivery === "envio_uruguay" ? "Envío dentro de Uruguay" : "Retiro a coordinar"}`,
+      ...(delivery === "envio_uruguay" ? [`Dirección: ${address.trim()}, ${city.trim()}, ${department}`] : []),
+      `Teléfono de contacto: ${phone.trim() || "No informado"}`,
+      `Observaciones: ${notes.trim() || "Sin observaciones"}`,
+      "Solicito confirmar stock, precios y condiciones de entrega antes de realizar el pago.",
+    ];
+    window.open(`${BUSINESS.whatsapp.url}?text=${encodeURIComponent(lines.join("\\n"))}`, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -171,20 +132,13 @@ function Checkout() {
             </div>
           </section>
 
-          {!ready ? null : user ? (
-            <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={submitting}>
-              {submitting ? "Enviando…" : "Enviar solicitud de pedido"}
-            </Button>
-          ) : (
-            <div className="rounded-lg border bg-card p-6 shadow-card">
-              <p className="font-semibold">Ingresá a tu cuenta para enviar la solicitud.</p>
-              <p className="mt-1 text-sm text-muted-foreground">Tu carrito se mantiene guardado en este dispositivo.</p>
-              <div className="mt-4 flex gap-3">
-                <Button asChild><Link to="/auth" search={{ redirect: "/checkout" }}><LogIn /> Ingresar</Link></Button>
-                <Button asChild variant="outline"><Link to="/auth" search={{ modo: "registro", redirect: "/checkout" }}>Crear cuenta</Link></Button>
-              </div>
-            </div>
-          )}
+          <Button type="submit" size="lg" className="w-full sm:w-auto">
+            <MessageCircle className="mr-2 h-4 w-4" /> Enviar consulta por WhatsApp
+          </Button>
+          <p className="text-xs text-muted-foreground">
+            No necesitás iniciar sesión. El botón abre WhatsApp para que confirmes el envío
+            de la consulta; no constituye una compra ni una reserva de stock.
+          </p>
         </form>
 
         <aside className="h-fit rounded-lg border bg-card p-6 shadow-card lg:sticky lg:top-24">
