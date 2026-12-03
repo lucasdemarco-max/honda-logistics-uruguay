@@ -54,6 +54,7 @@ const componentIndexes = new Map<string, number>();
 const kinds = new Set<Kit["kind"]>();
 let rows = 0;
 const importedSources: Array<{ name: string; sourcePath: string; rows: number; sha256: string }> = [];
+const NETWORK_FOLDER = process.env.HONDA_WEB_EXCEL_DIR || String.raw`\\Hon3-ts-access\LOGISTICS\SCIHO\SCIHO\WEB`;
 
 for (const file of files) {
   const filename = basename(file);
@@ -121,8 +122,12 @@ const payload = {
     modelColumn: "Plataforma",
     kitColumn: "Nomenclatura de Kit",
     componentColumns: ["Codigo de Pieza", "Descripcion", "Qty x Kit", "Precio Final"],
-    files: importedSources,
-    note: "Plataforma y Nomenclatura de Kit preservadas del Excel de origen; se excluyen filas completamente vacías.",
+    networkFolder: NETWORK_FOLDER,
+    files: importedSources.map((file) => ({
+      ...file,
+      networkSource: NETWORK_FOLDER + "\\" + file.name,
+    })),
+    note: "Plataforma y Nomenclatura de Kit preservadas del Excel. Si varias versiones comparten el mismo nombre/años, sus componentes aparecen agrupados. Validar compatibilidad antes de solicitar piezas.",
   },
 };
 writeFileSync(
