@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAccess } from "@/lib/auth";
-import { CASE_SOURCE_NAME, parseCaseWorkbook, type CaseSnapshot } from "@/lib/customer-cases";
+import { CASE_NETWORK_FOLDER, CASE_SOURCE_NAME, parseCaseWorkbook, type CaseSnapshot } from "@/lib/customer-cases";
 import type { Json } from "@/integrations/supabase/types";
 
 export function CaseExcelImport() {
@@ -63,6 +63,13 @@ export function CaseExcelImport() {
         Para futuras actualizaciones seleccioná el nuevo archivo en este mismo apartado.
         El Excel permanece privado: se procesan los casos en el panel administrativo,
         nunca en la carpeta pública del sitio ni en GitHub.
+      </p>
+      <p className="mt-3 break-all rounded-lg bg-muted px-4 py-3 font-mono text-xs">
+        Origen de actualizaciones: {CASE_NETWORK_FOLDER}\\{CASE_SOURCE_NAME}
+      </p>
+      <p className="mt-2 text-xs text-muted-foreground">
+        La selección del archivo debe realizarse desde una computadora conectada a la red Honda.
+        Por seguridad, el navegador no puede abrir automáticamente una ruta privada de Windows.
       </p>
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <Input type="file" accept=".xlsx,.xls" className="max-w-md" aria-label="Excel de casos de clientes"
