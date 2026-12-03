@@ -1,6 +1,7 @@
 import * as XLSX from "xlsx";
 
 export const CASE_SOURCE_NAME = "WEB - Casos de Clientes.xlsx";
+export const CASE_NETWORK_FOLDER = String.raw`\\Hon3-ts-access\LOGISTICS\SCIHO\SCIHO\WEB`;
 // Replace this file through Administración → Actualizar casos desde Excel.
 // Never place the raw file in /public or commit customer/chassis data to GitHub.
 export const REQUIRED_CASE_COLUMNS = [
