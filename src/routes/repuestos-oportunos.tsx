@@ -86,7 +86,7 @@ function RepuestosOportunos() {
 
   return (
     <>
-      <PageHeader eyebrow="Catálogo Honda Logistics" title="Repuestos Oportunos"
+      <PageHeader image="/images/promos/modulo-03.webp" imageAlt="Imagen 03 · Repuestos Oportunos" eyebrow="Catálogo Honda Logistics" title="Repuestos Oportunos"
         description="Encontrá repuestos con descuento especial para tu Honda. Ofertas sujetas a disponibilidad, hasta consumir stock." />
       <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
         <section className="rounded-xl border bg-card p-5 sm:p-7">
