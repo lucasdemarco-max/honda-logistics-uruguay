@@ -1,0 +1,43 @@
+PROPUESTA DE CAMBIO — NO APLICADO A PRODUCCION
+Fecha: 03-12-2026
+
+Objetivo: mostrar Nro. de Parte y Código SKU separados en seguimiento público.
+Esta función mantiene ocultos nombre de cliente, VIN/chasis, CPED, responsable,
+área solicitante, facturas y otros identificadores privados.
+Para la vista completa usar la ruta /seguimiento-interno con autenticación de personal.
+El campo part_number se importa desde la columna "Nro de Parte" del Excel.
+Los registros anteriores requieren reimportación administrativa para poblarlo.
+
+-- Aplicar únicamente tras revisión/autorización de un administrador de la base.
+create or replace function public.lookup_case_status_public(_case_min text)
+returns jsonb
+language sql stable security definer set search_path = ''
+as $$
+select jsonb_build_object(
+  'case_min', c.case_min,
+  'model', nullif(left(coalesce(c.vehicle_version, ''),80),''),
+  'items', coalesce(
+    (
+      select jsonb_agg(jsonb_build_object(
+        'part_number', left(coalesce(line->>'part_number',''),100),
+        'sku', left(coalesce(line->>'sku',''),100),
+        'description', left(coalesce(line->>'description',''),250),
+        'quantity', line->>'quantity',
+        'document_status', left(coalesce(line->>'document_status',''),100),
+        'line_status', left(coalesce(line->>'line_status',''),100),
+        'logistics_status', left(coalesce(line->>'logistics_status',''),100)
+      ))
+      from jsonb_array_elements(c.lines) as line
+    ), '[]'::jsonb
+  )
+)
+from public.customer_case_imports c
+where _case_min ~ '^[0-9]{5}$' and c.case_min = _case_min
+limit 1
+$$;
+revoke all on function public.lookup_case_status_public(text) from public;
+grant execute on function public.lookup_case_status_public(text) to anon, authenticated;
+
+IMPORTANTE: La tabla customer_case_imports conserva RLS y el lookup interno
+lookup_customer_case es SECURITY INVOKER; nunca publicar estos snapshots
+como JSON o HTML estáticos en GitHub o Lovable.
