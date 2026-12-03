@@ -1,3 +1,26 @@
+## Origen oficial en red Honda (03/12/2026)
+
+La ruta de origen para futuras actualizaciones es:
+
+\`\`\`text
+\\Hon3-ts-access\LOGISTICS\SCIHO\SCIHO\WEB
+\`\`\`
+
+Este repositorio **no tiene conexión automática** al servidor interno. El script debe ejecutarse desde una PC Honda con acceso al recurso SMB y con Node.js, Bun y dependencias del proyecto instaladas.
+
+1. Desde una copia local del repositorio, abrir \`Actualizar_Excel_Honda_Logistics.cmd\` (o ejecutar \`npm run sync:network\`).
+2. La operación lee todos los \`WEB - Fichas - *.xls/.xlsx\` de la red y, si existe, \`Filtros.xls/.xlsx\`. Los copia a esta carpeta sin alterar los originales.
+3. Valida firma Excel, tamaño y SHA-256; evita copiar archivos idénticos y registra el origen en \`network-sync-manifest.json\` (ignorado por Git).
+4. Regenera \`src/data/kits.json\` a partir de **Kits de Servicio** y **Kits Auxiliar**; regenera \`src/data/catalogo-web-fichas.json\` a partir de las categorías habituales; \`Filtros.xlsx\` usa su importador propio.
+5. Repuestos Oportunos: copia el Excel para revisión, pero la actualización de la base de datos productiva requiere importarlo explícitamente desde el panel administrativo \`/admin\` con una cuenta autorizada.
+6. No copia \`WEB - Casos de Clientes.xlsx\` ni otros archivos privados. Los estados de casos siguen administrándose por el importador privado.
+7. Revisar las diferencias de JSON y luego realizar \`git add src/data\`, \`git commit\` y \`git push\` si corresponde. La ejecución **no publica ni sincroniza GitHub automáticamente**.
+
+Los originales Excel copiados y el manifiesto de red no se suben a GitHub (ver \`.gitignore\`). Si el recurso de red no está disponible, la operación falla **sin sustituir los catálogos publicados**.
+
+La ejecución con \`--copy-only\` sirve para obtener los Excel sin regenerar los JSON. Con \`--source "Z:\WEB"\` puede usarse temporalmente una unidad mapeada en Windows.
+
+
 # WEB - Fichas: libros originales
 
 Colocá aquí los archivos originales `WEB - Fichas - *.xls` con sus nombres exactos y sin editarlos, extraídos del ZIP adjunto en el chat. Esta carpeta es el punto de actualización estable dentro del repositorio.
