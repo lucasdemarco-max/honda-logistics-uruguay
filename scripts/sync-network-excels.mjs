@@ -75,7 +75,8 @@ const names = readdirSync(sourceDir, { withFileTypes: true })
   .filter((entry) => entry.isFile())
   .map((entry) => entry.name)
   .filter((name) =>
-    /^WEB - Fichas - /i.test(name) && /\.xlsx?$/i.test(name) && !name.startsWith("~$"));
+    (/^WEB - Fichas - /i.test(name) || /^Filtros\.xlsx?$/i.test(name))
+    && /\.xlsx?$/i.test(name) && !name.startsWith("~$"));
 if (!names.length) {
   fail("No se encontraron archivos WEB - Fichas - *.xls/.xlsx en " + sourceDir + ". No se modificó ningún catálogo.");
 }
@@ -146,12 +147,17 @@ if (service && auxiliary) {
   console.warn("Sin archivos de KITS: se conserva el catálogo KITS anterior.");
 }
 const regular = selected
-  .filter((f) => !/(?:Kits de Servicio|Kits Auxiliar|Oportunidades)/i.test(f.name))
+  .filter((f) => !/(?:Kits de Servicio|Kits Auxiliar|Oportunidades)/i.test(f.name)
+    && !/^Filtros\.xlsx?$/i.test(f.name))
   .map((f) => f.name);
 if (regular.length) {
   runBun("scripts/sync-web-fichas.ts", regular);
 } else {
   console.warn("Sin archivos de categorías normales que procesar.");
+}
+const filtersWorkbook = selected.find((f) => /^Filtros\.xlsx?$/i.test(f.name));
+if (filtersWorkbook) {
+  runBun("scripts/generate-filtros-data.ts", [join(DESTINATION, filtersWorkbook.name)]);
 }
 if (selected.some((f) => /Oportunidades/i.test(f.name))) {
   console.log("Oportunidades: Excel actualizado localmente. Importación a Supabase pendiente desde /admin.");
