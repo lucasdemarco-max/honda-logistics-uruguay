@@ -134,7 +134,7 @@
   --info-soft: oklch(0.95 0.03 250);
   --ink: oklch(0.16 0.005 260);
   --ink-foreground: oklch(0.97 0 0);
-  --ink-muted: oklch(0.7 0.008 260);
+  --ink-muted: oklch(0.97 0 0);
   --ink-border: oklch(0.3 0.006 260);
   --border: oklch(0.9 0.004 260);
   --input: oklch(0.88 0.005 260);

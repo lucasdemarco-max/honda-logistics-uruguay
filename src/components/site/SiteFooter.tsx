@@ -37,7 +37,8 @@ export function SiteFooter() {
         <div>
           <h2 className="eyebrow mb-3 text-ink-muted">Tienda</h2>
           <ul className="space-y-2 text-sm">
-            <li><Link to="/catalogo" className="hover:text-primary">Catálogo de repuestos</Link></li>
+            <li><Link to="/" className="hover:text-primary">Inicio</Link></li>
+            <li><Link to="/catalogo" className="hover:text-primary">Catálogo por Modelo</Link></li>
             <li><Link to="/kits" className="hover:text-primary">KITS</Link></li>
             <li><Link to="/repuestos-oportunos" className="hover:text-primary">Repuestos Oportunos</Link></li>
             <li><Link to="/accesorios" className="hover:text-primary">Accesorios</Link></li>
@@ -47,12 +48,11 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <h2 className="eyebrow mb-3 text-ink-muted">Clientes</h2>
+          <h2 className="eyebrow mb-3 text-ink-muted">Servicios</h2>
           <ul className="space-y-2 text-sm">
             <li><Link to="/seguimiento" className="hover:text-primary">Seguimiento de casos</Link></li>
-            <li><Link to="/presupuestos" className="hover:text-primary">Presupuestos por chasis</Link></li>
-            <li><Link to="/auth" search={{ modo: "registro" }} className="hover:text-primary">Registrarse</Link></li>
-            <li><Link to="/cuenta" className="hover:text-primary">Mi cuenta</Link></li>
+            <li><Link to="/complementos-empresas" className="hover:text-primary">Complementos Especiales para Empresas</Link></li>
+            <li><a href={BUSINESS.whatsapp.url} target="_blank" rel="noopener noreferrer" className="hover:text-primary">WhatsApp {BUSINESS.whatsapp.display}</a></li>
           </ul>
         </div>
       </div>

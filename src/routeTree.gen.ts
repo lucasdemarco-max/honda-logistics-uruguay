@@ -16,6 +16,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CarritoRouteImport } from './routes/carrito'
 import { Route as CatalogoRouteImport } from './routes/catalogo'
 import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as ComplementosEmpresasRouteImport } from './routes/complementos-empresas'
 import { Route as EnviosRouteImport } from './routes/envios'
 import { Route as KitsRouteImport } from './routes/kits'
 import { Route as MarcasRouteImport } from './routes/marcas'
@@ -57,6 +58,11 @@ const CatalogoRoute = CatalogoRouteImport.update({
 const CheckoutRoute = CheckoutRouteImport.update({
   id: '/checkout',
   path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComplementosEmpresasRoute = ComplementosEmpresasRouteImport.update({
+  id: '/complementos-empresas',
+  path: '/complementos-empresas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EnviosRoute = EnviosRouteImport.update({
@@ -107,6 +113,7 @@ export interface FileRoutesByFullPath {
   '/carrito': typeof CarritoRoute
   '/catalogo': typeof CatalogoRoute
   '/checkout': typeof CheckoutRoute
+  '/complementos-empresas': typeof ComplementosEmpresasRoute
   '/envios': typeof EnviosRoute
   '/kits': typeof KitsRoute
   '/marcas': typeof MarcasRoute
@@ -123,6 +130,7 @@ export interface FileRoutesByTo {
   '/carrito': typeof CarritoRoute
   '/catalogo': typeof CatalogoRoute
   '/checkout': typeof CheckoutRoute
+  '/complementos-empresas': typeof ComplementosEmpresasRoute
   '/envios': typeof EnviosRoute
   '/kits': typeof KitsRoute
   '/marcas': typeof MarcasRoute
@@ -141,6 +149,7 @@ export interface FileRoutesById {
   '/carrito': typeof CarritoRoute
   '/catalogo': typeof CatalogoRoute
   '/checkout': typeof CheckoutRoute
+  '/complementos-empresas': typeof ComplementosEmpresasRoute
   '/envios': typeof EnviosRoute
   '/kits': typeof KitsRoute
   '/marcas': typeof MarcasRoute
@@ -159,6 +168,7 @@ export interface FileRouteTypes {
     | '/carrito'
     | '/catalogo'
     | '/checkout'
+    | '/complementos-empresas'
     | '/envios'
     | '/kits'
     | '/marcas'
@@ -175,6 +185,7 @@ export interface FileRouteTypes {
     | '/carrito'
     | '/catalogo'
     | '/checkout'
+    | '/complementos-empresas'
     | '/envios'
     | '/kits'
     | '/marcas'
@@ -192,6 +203,7 @@ export interface FileRouteTypes {
     | '/carrito'
     | '/catalogo'
     | '/checkout'
+    | '/complementos-empresas'
     | '/envios'
     | '/kits'
     | '/marcas'
@@ -210,6 +222,7 @@ export interface RootRouteChildren {
   CarritoRoute: typeof CarritoRoute
   CatalogoRoute: typeof CatalogoRoute
   CheckoutRoute: typeof CheckoutRoute
+  ComplementosEmpresasRoute: typeof ComplementosEmpresasRoute
   EnviosRoute: typeof EnviosRoute
   KitsRoute: typeof KitsRoute
   MarcasRoute: typeof MarcasRoute
@@ -267,6 +280,13 @@ declare module '@tanstack/react-router' {
       path: '/checkout'
       fullPath: '/checkout'
       preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/complementos-empresas': {
+      id: '/complementos-empresas'
+      path: '/complementos-empresas'
+      fullPath: '/complementos-empresas'
+      preLoaderRoute: typeof ComplementosEmpresasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/envios': {
@@ -349,6 +369,7 @@ const rootRouteChildren: RootRouteChildren = {
   CarritoRoute: CarritoRoute,
   CatalogoRoute: CatalogoRoute,
   CheckoutRoute: CheckoutRoute,
+  ComplementosEmpresasRoute: ComplementosEmpresasRoute,
   EnviosRoute: EnviosRoute,
   KitsRoute: KitsRoute,
   MarcasRoute: MarcasRoute,

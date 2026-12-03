@@ -1,3 +1,4 @@
+import { BUSINESS } from "@/lib/business";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { queryOptions, useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { BatteryCharging, CarFront, PackageSearch, X, ChevronDown } from "lucide-react";
@@ -242,7 +243,7 @@ function Catalogo() {
         {!selectedModel && (
           <div className="rounded-lg border bg-muted/50 p-6 text-center">
             <p className="text-muted-foreground">Seleccioná un modelo para comenzar.</p>
-            <Button asChild variant="link"><Link to="/presupuestos">¿No encontrás tu vehículo? Consultanos por chasis.</Link></Button>
+            <Button asChild variant="link"><a href={BUSINESS.whatsapp.url} target="_blank" rel="noopener noreferrer">¿No encontrás tu vehículo? Consultanos por WhatsApp.</a></Button>
           </div>
         )}
       </div>
