@@ -43,3 +43,9 @@ Los datos personales no deben aparecer en la web pública ni en archivos de revi
 Desde la sesión de ChatGPT no se puede acceder a la red HON3. La copia adjunta anteriormente al chat contenía 4.216 líneas y 1.436 casos de cinco dígitos: es solo una referencia de estructura, **no una certificación de la versión actual en la carpeta HON3**. La herramienta y la documentación están guardadas en GitHub; aún falta ejecutarlas en la computadora con acceso autorizado y confirmar el resultado de la importación.
 
 Conforme a la decisión del proyecto, el cambio permanece en la rama de GitHub y no modifica Lovable ni la base productiva por sí solo.
+
+## Diseño actualizado del seguimiento (03/12/2026)
+
+La importación administrativa conserva ahora además el campo `part_number`, tomado de `Nro de Parte`. En el detalle debe aparecer el número de pieza y, debajo, el código `SKU`; después la descripción, la cantidad, el Estado 01 y el Estado 02. La ruta `/seguimiento-interno` consulta **cualquier Caso Min importado** o su `Nro de CPED`, con autenticación de personal Honda y RLS; el chasis nunca se integra en archivos del repositorio público.
+
+Para el lookup público, el archivo `docs/sql-pendiente-casos-nro-parte-2026-12-03.txt` contiene una propuesta redaccionada. **No se ejecutó** sobre la base; requiere validación y reimportación administrativa del Excel para poblar `part_number`. La revisión HTML offline se entrega de forma privada al solicitante y no se sube al repositorio.
