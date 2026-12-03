@@ -13,3 +13,14 @@
 Para actualizar una categoría, usar la hoja indicada de la versión vigente de su planilla. Consolidar por SKU y conservar cada aplicación por modelo y rango de años. Para Civic Type R, usar únicamente las filas del modelo `TYPE-R`.
 
 Al incorporar una categoría o recibir una planilla con una dirección nueva, registrar el enlace estable, el nombre exacto de la hoja y el archivo de datos en esta tabla.
+
+## Kits de servicio y auxiliares (actualizados 03/12/2026)
+
+Directorio compartido de los Excel originales: `\\Hon3-ts-access\LOGISTICS\SCIHO\SCIHO\WEB`.
+
+| Apartado | Archivo en el servidor | Resultado importado |
+| --- | --- | --- |
+| Kits de servicio | `WEB - Fichas - Kits de Servicio.xls` | 4.364 líneas |
+| Kits auxiliares | `WEB - Fichas - Kits Auxiliar.xls` | 2 líneas |
+
+El consolidado `src/data/kits.json` fue reconstruido desde los dos archivos adjuntos del 03/12/2026: 15 modelos y 750 grupos de kits por `Plataforma`, `Nomenclatura de Kit`, `Años de Utilizacion` y tipo. Los archivos adjuntos tenían sufijo `(1)` por descarga, pero el nombre del archivo en la carpeta de red se mantiene sin sufijo. Las 4.366 líneas y valores finales se conservaron, con nomenclaturas simplificadas respecto a la versión anterior. La ruta de red solo es accesible desde equipos autorizados; no es una URL web.
