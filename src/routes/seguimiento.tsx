@@ -58,7 +58,7 @@ function Seguimiento() {
 
   return (
     <>
-      <PageHeader eyebrow="Clientes" title="Seguimiento de casos"
+      <PageHeader image="/images/promos/modulo-04.webp" imageAlt="Imagen 04 · Seguimiento de Casos" eyebrow="Clientes" title="Seguimiento de casos"
         description="Ingresá tu número de caso de cinco dígitos para conocer el estado de los repuestos. No necesitás registrarte ni iniciar sesión." />
       <div className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
         <section className="rounded-xl border bg-card p-6 shadow-card">
