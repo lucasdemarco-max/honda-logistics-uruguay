@@ -24,7 +24,7 @@ const slug = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
 const old = JSON.parse(await readFile(OUTPUT, "utf8")) as Record<string, any>[];
 const bySku = new Map<string, any>(old.map((p) => [p.sku, p]));
 const files = (await readdir(SOURCE_DIR)).filter((name) =>
-  name.startsWith("WEB - Fichas - ") && /\.xlsx?$/i.test(name)).sort();
+  name.startsWith("WEB - Fichas - ") && !/Oportunidades/i.test(name) && /\.xlsx?$/i.test(name)).sort();
 if (!files.length) throw new Error(`No se encontraron archivos WEB - Fichas en ${SOURCE_DIR}`);
 
 const errors: string[] = [];
